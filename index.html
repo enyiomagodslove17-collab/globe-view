@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOBE VIEW</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌍GLOBEVIEW</h1>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#countries">COUNTRIES</a>
+        <a href="#favourite">MY FAVOURITE</a>
+        <a href="about.html">ABOUT</a>
+
+    </nav>
+</header>
+
+
+<main>
+<section id="home">
+    <h2>Explore the world</h2>
+    <p>
+        Discover  countries around the world. Learn about their capitals,population,region and so on.
+        
+    </p>
+   <button>Explore countries</button>
+</section>
+
+<section id="search-filter">
+    <h2>Find a country</h2>
+    <input
+    type="text"
+    id="search-input"
+    placeholder="Search for a country">
+
+    <select id="region-filter">
+        <option value="">All regions</option>
+        <option value="Africa">Africa</option>
+        <option value="Americas">Americas</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option> 
+        <option value="Oceania">Oceania</option>
+    </select>
+    
+    <select id="sort-select">
+        <option value="">sort countries</option>
+        <option value="name">Name</option>
+        <option value="population">Population</option>
+    </select>
+
+</section>
+
+
+<section id="countries">
+    <h2>Explore countries</h2>
+    <p id="country-count"></p>
+    <p id="loading-message"></p>
+    <p id="error-message"></p>
+    <p id="no-result"></p>
+        
+       <div id="countries-container"></div>
+</section>
+
+
+        <section id="country-details">
+
+            <h2>Country Details</h2>
+
+            <div id="details-container">
+
+                
+
+            </div>
+
+        </section>
+
+
+        
+        <section id="favourite">
+
+            <h2>My Favourite Countries</h2>
+
+            <div id="favourites-container">
+
+
+            </div>
+
+            <p id="empty-favourites">
+                You haven't saved any favourite countries yet.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    
+    <footer class="card">
+
+        <h2>World Explorer</h2>
+
+        <p>
+            Discover the world, one country at a time.
+        </p>
+
+        <p>
+            &copy; 2026 🌍GLOBEVIEW. All rights reserved.
+        </p>
+
+        <p>
+            Country information provided by REST Countries API.
+        </p>
+
+    </footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
