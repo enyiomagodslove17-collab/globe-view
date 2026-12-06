@@ -1,7 +1,4 @@
 
-/* ==============================
-   GENERAL STYLING
-================================= */
 
 * {
     margin: 0;
@@ -21,9 +18,7 @@ body {
 }
 
 
-/* ==============================
-   HEADER AND NAVIGATION
-================================= */
+
 
 header {
     display: flex;
@@ -63,9 +58,6 @@ nav a:hover {
 }
 
 
-/* ==============================
-   GENERAL SECTION STYLING
-================================= */
 
 main {
     width: 100%;
@@ -83,16 +75,7 @@ section h2 {
 }
 
 
-/* ==============================
-   HOME SECTION
-================================= */
 
-
-
-
-/* ==============================
-   BUTTONS
-================================= */
 
 button {
     background-color: #38BDF8;
@@ -131,9 +114,7 @@ button:hover {
 }
 
 
-/* ==============================
-   SEARCH AND FILTER SECTION
-================================= */
+
 
 #search-filter {
     display: flex;
@@ -172,9 +153,7 @@ select:focus {
 }
 
 
-/* ==============================
-   COUNTRIES SECTION
-================================= */
+
 
 #countries {
     text-align: center;
@@ -192,9 +171,6 @@ select:focus {
 }
 
 
-/* ==============================
-   COUNTRY CARDS
-================================= */
 
 #countries-container,
 #favourites-container {
@@ -239,10 +215,6 @@ select:focus {
 }
 
 
-/* ==============================
-   COUNTRY DETAILS SECTION
-================================= */
-
 #country-details {
     background-color: #172033;
     border-radius: 15px;
@@ -266,9 +238,6 @@ select:focus {
 }
 
 
-/* ==============================
-   FAVOURITES SECTION
-================================= */
 
 #favourite {
     text-align: center;
@@ -280,9 +249,6 @@ select:focus {
 }
 
 
-/* ==============================
-   FOOTER
-================================= */
 
 footer {
     text-align: center;
@@ -303,9 +269,6 @@ footer p {
 }
 
 
-/* ==============================
-   RESPONSIVE DESIGN
-================================= */
 
 @media (max-width: 768px) {
 
