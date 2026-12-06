@@ -1,19 +1,12 @@
 
-/* =====================================
-   GLOBE VIEW - COUNTRY EXPLORER
-===================================== */
-
 const API_BASE_URL = "https://api.restcountries.com/countries/v5";
 
-// The API_KEY variable comes from config.js.
+
 const API_TOKEN = typeof API_KEY !== "undefined" ? API_KEY : "";
 
 const FAVOURITES_KEY = "globeViewFavourites";
 
 
-// =====================================
-// GET HTML ELEMENTS
-// =====================================
 
 const searchInput = document.getElementById("search-input");
 const regionFilter = document.getElementById("region-filter");
@@ -33,17 +26,11 @@ const favouritesContainer = document.getElementById("favourites-container");
 const emptyFavourites = document.getElementById("empty-favourites");
 
 
-// =====================================
-// VARIABLES
-// =====================================
+
 
 let searchTimer;
 let currentRequest = 0;
 
-
-// =====================================
-// INITIAL WEBSITE DISPLAY
-// =====================================
 
 countriesContainer.innerHTML = "";
 countryCount.textContent = "";
@@ -55,9 +42,6 @@ noResult.textContent = "";
 detailsSection.style.display = "none";
 
 
-// =====================================
-// GET COUNTRY INFORMATION
-// =====================================
 
 function getCountryName(country) {
     return country.names?.common || "Unknown country";
@@ -80,9 +64,7 @@ function getFlag(country) {
 }
 
 
-// =====================================
-// GET FAVOURITES FROM LOCAL STORAGE
-// =====================================
+
 
 function getFavourites() {
     try {
@@ -101,9 +83,7 @@ function saveFavourites(favourites) {
 }
 
 
-// =====================================
-// FETCH COUNTRIES FROM API
-// =====================================
+
 
 async function fetchCountries(searchTerm = "", region = "") {
 
@@ -171,9 +151,7 @@ async function fetchCountries(searchTerm = "", region = "") {
 }
 
 
-// =====================================
-// DISPLAY COUNTRY CARDS
-// =====================================
+
 
 function createCountryCard(country, isFavourite = false) {
 
@@ -251,9 +229,7 @@ function createCountryCard(country, isFavourite = false) {
 }
 
 
-// =====================================
-// DISPLAY COUNTRIES
-// =====================================
+
 
 function displayCountries(countries) {
 
@@ -284,9 +260,7 @@ function displayCountries(countries) {
 }
 
 
-// =====================================
-// SEARCH, REGION FILTER AND SORTING
-// =====================================
+
 
 async function updateCountries() {
 
@@ -294,7 +268,7 @@ async function updateCountries() {
     const selectedRegion = regionFilter.value;
     const selectedSort = sortSelect.value;
 
-    // Keep the page empty until the visitor chooses something.
+    
 
     if (!searchTerm && !selectedRegion && !selectedSort) {
 
@@ -324,14 +298,13 @@ async function updateCountries() {
             selectedRegion
         );
 
-        // Ignore an older request if the visitor has made
-        // another search while it was still loading.
+        
 
         if (requestNumber !== currentRequest) {
             return;
         }
 
-        // Sort alphabetically.
+   
 
         if (selectedSort === "name") {
 
@@ -345,7 +318,7 @@ async function updateCountries() {
 
         }
 
-        // Sort by population, largest first.
+        
 
         if (selectedSort === "population") {
 
@@ -378,9 +351,6 @@ async function updateCountries() {
 }
 
 
-// =====================================
-// SEARCH INPUT
-// =====================================
 
 searchInput.addEventListener("input", function () {
 
@@ -395,10 +365,6 @@ searchInput.addEventListener("input", function () {
 });
 
 
-// =====================================
-// REGION FILTER
-// =====================================
-
 regionFilter.addEventListener("change", function () {
 
     clearTimeout(searchTimer);
@@ -408,9 +374,6 @@ regionFilter.addEventListener("change", function () {
 });
 
 
-// =====================================
-// SORT COUNTRIES
-// =====================================
 
 sortSelect.addEventListener("change", function () {
 
@@ -421,9 +384,7 @@ sortSelect.addEventListener("change", function () {
 });
 
 
-// =====================================
-// EXPLORE COUNTRIES BUTTON
-// =====================================
+
 
 const exploreButton = document.querySelector("#home button");
 
@@ -438,9 +399,7 @@ exploreButton.addEventListener("click", function () {
 });
 
 
-// =====================================
-// COUNTRY DETAILS
-// =====================================
+
 
 function showCountryDetails(country) {
 
@@ -533,9 +492,7 @@ function showCountryDetails(country) {
 }
 
 
-// =====================================
-// ADD OR REMOVE FAVOURITES
-// =====================================
+
 
 function toggleFavourite(country) {
 
@@ -570,9 +527,7 @@ function toggleFavourite(country) {
 }
 
 
-// =====================================
-// DISPLAY FAVOURITE COUNTRIES
-// =====================================
+
 
 function displayFavourites() {
 
@@ -598,10 +553,5 @@ function displayFavourites() {
     });
 
 }
-
-
-// =====================================
-// START THE WEBSITE
-// =====================================
 
 displayFavourites();
